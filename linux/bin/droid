@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#  droid <app>   -> opens that app in its OWN resizable window on a virtual display;
+#                   the real phone screen stays off/locked and untouched.
+#  <app> = package (com.spotify.music), an alias from aliases.txt, or an app name (youtube).
+#  Ambiguous names prompt you once and the choice is saved to aliases.txt.
+#  Optional 2nd word = window shape:  (none) landscape | phone = phone-shaped | big = 1920x1080
+#  Audio stays on the phone by default. DROID_AUDIO=pc (play on PC) or DROID_AUDIO=both.
+#  Extra scrcpy flags: DROID_OPTS="--no-audio ..."
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+if [[ -z ${1:-} ]]; then
+  echo "Usage: droid <app name, alias or package> [phone|big]    e.g.  droid youtube   /  droid com.android.settings"
+  echo "       apps   (lists installed apps)"
+  exit 1
+fi
+hashi_need_scrcpy || exit 1
+hashi_connect quiet || exit 1
+pkg=$(hashi_py resolve "$1") || exit 1
+[[ -n $pkg ]] || exit 1
+case "${DROID_AUDIO,,}" in pc) audio="" ;; both) audio="--audio-dup" ;; *) audio="--no-audio" ;; esac
+case "${2,,}" in
+  phone) shape="--new-display=1080x2400/420" ;;
+  big)   shape="--new-display=1920x1080/200" ;;
+  *)     shape="--new-display" ;;
+esac
+echo "Launching $pkg ...  (black window? unlock the phone - it fills in instantly)"
+hashi_py log "$pkg" "$1"
+hashi_open_window "$1" "$pkg" "" "" "$shape" "$audio"

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# pair  -> one-time pairing with the phone's "Pair device with pairing code" screen
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+hashi_need_adb || exit 1
+echo
+echo "=== Pair your phone (one time) ==="
+echo "On the phone: Settings > System > Developer options > Wireless debugging"
+echo '  > "Pair device with pairing code"'
+echo
+read -r -p "STEP 1 - IP:port shown INSIDE the pairing-code popup (e.g. 192.168.1.50:37123): " PAIR
+read -r -p "6-digit pairing code: " CODE
+if ! "$HASHI_ADB" pair "$PAIR" "$CODE" | tee /dev/stderr | grep -q 'Successfully paired'; then
+  echo "Pairing failed - check the numbers and try again."; exit 1
+fi
+echo
+echo "Paired. Now the CONNECT address: the IP:port on the main Wireless debugging"
+echo 'screen (under "IP address & Port") - it is a different port than pairing.'
+read -r -p "STEP 2 - IP:port on the main Wireless debugging screen: " CONN
+"$HASHI_ADB" connect "$CONN" && echo "$CONN" >"$HASHI_ROOT/last-phone.txt"
+"$HASHI_ADB" devices -l
+echo
+echo "Done. From now on use connect (or just run mirror / droid / phone)."

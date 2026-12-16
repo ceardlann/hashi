@@ -11,3 +11,8 @@ Newest at the bottom. One line each: date — decision — why.
 - 2026-11-21 — Published as private repo ceardlann/hashi — first push; public later once a friend has tried a fresh install.
 - 2026-11-21 — setup.ps1 pins scrcpy 5.0.1 and its SHA-256 (taken from the zip downloaded 2026-11-09) — a tampered or wrong download is refused instead of installed.
 - 2026-11-21 — connect.bat rewritten: its mDNS loop was missing its closing parenthesis and the last-address / ask fallbacks the README described; now USB/already-connected > mDNS > last-phone.txt > ask, prompts on stderr so quiet callers still show them. Old version kept in _archive\connect-v1.bat.
+- 2026-12-16 — Fedora port lives in `linux/` (bash commands in `linux/bin`, shared helpers in `linux/lib.sh`, CSV/phone-output parsing in `linux/hashi.py`), reusing the root data files — one set of data, and Python's csv module handles the quoted CSVs PowerShell writes far more reliably than awk.
+- 2026-12-16 — Linux `phone` uses fzf instead of porting the 440-line TUI (answers PLAN Question 2) — much smaller; same views and keys except 1–0 hotkeys.
+- 2026-12-16 — Linux setup pins scrcpy 5.1 (scrcpy-linux-x86_64) with the SHA-256 GitHub publishes for the asset; system adb preferred and passed to scrcpy via $ADB — scrcpy isn't in Fedora's repos, and mixing adb builds restarts the adb server.
+- 2026-12-16 — `--hwdec=disabled` kept on Linux too — VAAPI on Joe's laptop rejects scrcpy's H.264 profile.
+- 2026-12-16 — connect saves any working IP:port to last-phone.txt — Tailscale addresses can't be found by mDNS.

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# phone-shell  -> a shell on the phone (adb's equivalent of ssh). Type exit to leave.
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+hashi_connect quiet || exit 1
+exec "$HASHI_ADB" -s "$ANDROID_SERIAL" shell "$@"
