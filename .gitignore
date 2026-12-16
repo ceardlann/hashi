@@ -32,3 +32,6 @@ desktop.ini
 
 # debug dump written by appdb.ps1 (phone output)
 appdb-debug-usagestats.txt
+
+# python bytecode (linux/hashi.py)
+__pycache__/

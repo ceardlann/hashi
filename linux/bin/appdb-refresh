@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# appdb-refresh  -> rebuild appdb.csv (the app table) from the phone. Same as F5 inside phone.
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+hashi_need_scrcpy || exit 1
+hashi_connect quiet || exit 1
+hashi_py refresh

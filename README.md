@@ -1,8 +1,8 @@
-# Hashi 橋 — use your Android phone's apps from your Windows PC
+# Hashi 橋 — use your Android phone's apps from your Windows or Linux PC
 
 *Hashi (橋) is Japanese for "bridge": the link between the phone and the desktop. It also means chopsticks, for picking the one app you want out of the clutter.*
 
-Hashi is a small set of Windows scripts built on [scrcpy](https://github.com/Genymobile/scrcpy) and `adb`. It lets you:
+Hashi is a small set of Windows scripts (plus a bash version for Linux — see [Linux (Fedora)](#linux-fedora)) built on [scrcpy](https://github.com/Genymobile/scrcpy) and `adb`. It lets you:
 
 - **Open any phone app in its own resizable PC window**: `droid spotify`, `droid settings`, `droid youtube big`. Each app runs on its own *virtual display*, so the phone's real screen stays locked and untouched, and you can have several apps open side by side.
 - **Browse your apps from a keyboard-driven terminal launcher** (`phone`): recent apps, most-used apps, all apps, 19-ish categories you control, search-as-you-type, and **bookmarks that open straight into a deep screen** of an app or a Settings sub-page.
@@ -30,6 +30,7 @@ It was built for and tested on Pixels (Pixel 9 Pro XL, then Pixel 11 Pro XL), bu
 13. [Updating scrcpy](#updating-scrcpy)
 14. [Privacy: what is and isn't in this repo](#privacy-what-is-and-isnt-in-this-repo)
 15. [Credits](#credits)
+16. [Linux (Fedora)](#linux-fedora)
 
 ---
 
@@ -391,3 +392,29 @@ Before pushing changes, check with `git status` (and `git ls-files` now and then
 - [scrcpy](https://github.com/Genymobile/scrcpy) by Genymobile and contributors (Apache-2.0), which does all the heavy lifting. Hashi downloads it; it doesn't redistribute it.
 - [Shizuku](https://github.com/RikkaApps/Shizuku) by RikkaApps.
 - Android platform tools (`adb`), bundled with scrcpy.
+
+---
+
+## Linux (Fedora)
+
+The `linux/` folder is a bash version of the same tools, using the same data files (`aliases.txt`, `bookmarks.csv`, `categories.csv`, `appdb.csv`, `launch-log.csv`) at the repo root. Tested on Fedora 44 (GNOME, Wayland) with a Pixel 11 Pro XL.
+
+**Install**
+
+```bash
+git clone https://github.com/ceardlann/hashi.git ~/hashi
+sudo dnf install android-tools fzf
+~/hashi/linux/setup.sh
+```
+
+`setup.sh` downloads the pinned scrcpy Linux release into `scrcpy/` and checks its SHA-256, creates your data files from the `.example` files, and links the commands into `~/.local/bin`. It never overwrites a command that isn't Hashi's. `linux/make-shortcut.sh` adds a **Phone Launcher** entry to the app menu.
+
+**Commands** (same names as on Windows): `pair`, `connect`, `droid <app> [phone|big]`, `phone`, `apps [word] [--all] [--refresh]`, `mirror`, `phone-shell`, `shizuku`, `appdb-refresh`. `DROID_AUDIO=pc|both` and `DROID_OPTS="..."` work as on Windows.
+
+**Differences from Windows**
+
+- `phone` is built on [fzf](https://github.com/junegunn/fzf): type to search, **Enter** opens, **Right** shows actions, **Left/Esc** goes back, **Tab** changes window shape, **F2** sort, **F4** category, **F5** refresh, **F6** bookmark the screen open on the phone, **F7** audio, **Del** removes a bookmark. Home lists every app (most used first) under the menu entries, so typing on Home searches all apps. There are no 1–0 hotkeys, because digits go into the search.
+- adb: the system `adb` (android-tools) is used when it is installed, and scrcpy is told to use it too. Two different adb builds keep restarting each other's server. Without android-tools, the adb bundled with scrcpy is used.
+- `python3` (preinstalled on Fedora) does the CSV and phone-output parsing in `linux/hashi.py`. The bash scripts do the rest.
+- `connect` also remembers a working IP:port in `last-phone.txt`, so a **Tailscale** address works: mDNS only finds the phone on the same LAN.
+- Not ported: `diag`, `diag-usage`, `test`, `add-to-path` (setup does it), `pick` (use `phone`).

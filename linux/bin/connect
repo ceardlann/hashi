@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# connect        -> find the phone (USB, Wi-Fi, Tailscale) and show which device is used
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+hashi_connect "$@"

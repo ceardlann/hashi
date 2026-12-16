@@ -8,7 +8,7 @@ Tiers: human (Joe) · claude (judgment) · worker (cheap model, checkable) · sc
 
 ## Questions for Joe
 1. ~~Repo name and visibility?~~ Done: `ceardlann/hashi`, **private**. Make public later if wanted.
-2. Fedora picker: OK to use `fzf` (a standard fuzzy-picker tool) instead of porting the 440-line PowerShell TUI? Much smaller, and Linux users expect it.
+2. ~~Fedora picker: OK to use `fzf` (a standard fuzzy-picker tool) instead of porting the 440-line PowerShell TUI? Much smaller, and Linux users expect it.~~ Done: fzf (2026-12-16).
 3. Keep the Termux/SSH section in the public README, or move it to `docs/`?
 
 ---
@@ -85,7 +85,7 @@ Tiers: human (Joe) · claude (judgment) · worker (cheap model, checkable) · sc
 - **Files**: `DECISIONS.md`, then add worker tasks below (expected: `linux/connect.sh`, `linux/droid.sh`, `linux/phone.sh` with fzf, reusing the same CSV files)
 - **Depends on**: answer to Question 2
 - **Tier**: claude
-- **Status**: todo
+- **Status**: review — written 2026-12-16 on branch `linux-port`; pair/connect/droid/bookmark windows tested over Tailscale; `phone`/`apps`/`appdb-refresh` need fzf + a run against the phone
 
 ## T9 — Publish to GitHub
 - **Depends on**: T2, T4, T5 reviewed PASS

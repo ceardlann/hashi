@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#  apps              -> list your (user) apps with package names
+#  apps youtube      -> only matches for "youtube"
+#  apps --all        -> include system apps     apps --refresh  -> re-read from phone
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+hashi_need_scrcpy || exit 1
+hashi_connect quiet || exit 1
+hashi_py apps "$@"
